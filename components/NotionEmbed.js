@@ -313,9 +313,11 @@ const NotionEmbed = ({ block }) => {
     const fullscreenElement =
       document.fullscreenElement || document.webkitFullscreenElement
     if (fullscreenElement === container) {
-      const exitFullscreen =
-        document.exitFullscreen || document.webkitExitFullscreen
-      exitFullscreen?.call(document)
+      if (document.exitFullscreen) {
+        document.exitFullscreen()
+      } else {
+        document.webkitExitFullscreen?.()
+      }
       return
     }
 
